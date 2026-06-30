@@ -1,0 +1,124 @@
+// Agentic & LLM Readiness Platform — Prisma schema
+// SQLite for MVP. SQLite does not support enum types — we model them as
+// string fields and enforce the union in TypeScript (see
+// src/lib/scoring/categories.ts and src/server/scan.ts).
+// Switch `provider = "postgresql"` and replace the strings with Prisma enums
+// when migrating to Postgres.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Scan {
+  id            String   @id @default(cuid())
+  url           String
+  normalizedUrl String
+  email         String?
+  tier          String   @default("free")         // "free" | "paid"
+  status        String   @default("created")      // created|crawling|extracted|scoring|analyzing|report_ready|paid|failed
+  errorMsg      String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  pages    Page[]
+  scores   Score[]
+  findings Finding[]
+  report   Report?
+  payment  Payment?
+
+  @@index([status])
+  @@index([createdAt])
+}
+
+model Page {
+  id            String   @id @default(cuid())
+  scanId        String
+  url           String
+  statusCode    Int
+  html          String?
+  fetchedAt     DateTime @default(now())
+
+  metadataTitle       String?
+  metadataDescription String?
+  metadataCanonical   String?
+  noindex             Boolean @default(false)
+
+  headingsH1   String // JSON-stringified array
+  headingsH2   String // JSON-stringified array
+  headingsH3   String // JSON-stringified array
+  links        String // JSON-stringified array
+  jsonLd       String // JSON-stringified array
+  cleanText    String
+
+  detectedFacts String // JSON
+
+  scan Scan @relation(fields: [scanId], references: [id], onDelete: Cascade)
+
+  @@index([scanId])
+}
+
+model Score {
+  id              String @id @default(cuid())
+  scanId          String
+  category        String
+  score           Float
+  maxScore        Float
+  confidence      Float  @default(0.5)
+  explanation     String
+  positiveSignals String // JSON
+  negativeSignals String // JSON
+  recommendations String // JSON
+
+  scan Scan @relation(fields: [scanId], references: [id], onDelete: Cascade)
+
+  @@unique([scanId, category])
+}
+
+model Finding {
+  id             String @id @default(cuid())
+  scanId         String
+  severity       String // "info"|"low"|"medium"|"high"|"critical"
+  category       String
+  title          String
+  detail         String
+  recommendation String
+
+  scan Scan @relation(fields: [scanId], references: [id], onDelete: Cascade)
+
+  @@index([scanId, severity])
+}
+
+model Report {
+  id                     String    @id @default(cuid())
+  scanId                 String    @unique
+  overallScore           Float
+  executiveSummary       String
+  structuredFacts        String // JSON
+  llmUnderstanding       String // JSON
+  recommendationReadiness String // JSON
+  roadmap                String // JSON stringified array
+  unlocked               Boolean   @default(false)
+  unlockedAt             DateTime?
+
+  scan Scan @relation(fields: [scanId], references: [id], onDelete: Cascade)
+}
+
+model Payment {
+  id               String    @id @default(cuid())
+  scanId           String    @unique
+  amountCents      Int
+  currency         String    @default("usd")
+  status           String    // created|paid|failed
+  stripeSessionId  String?
+  stripeCustomerId String?
+  paidAt           DateTime?
+
+  scan Scan @relation(fields: [scanId], references: [id], onDelete: Cascade)
+
+  @@index([stripeSessionId])
+}
