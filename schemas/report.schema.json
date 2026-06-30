@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ReadinessReport",
+  "type": "object",
+  "required": [
+    "scan_id",
+    "url",
+    "overall_score",
+    "scores",
+    "findings"
+  ],
+  "properties": {
+    "scan_id": {
+      "type": "string"
+    },
+    "url": {
+      "type": "string"
+    },
+    "overall_score": {
+      "type": "number"
+    },
+    "tier": {
+      "type": "string"
+    },
+    "executive_summary": {
+      "type": "string"
+    },
+    "scores": {
+      "type": "array"
+    },
+    "findings": {
+      "type": "array"
+    },
+    "structured_facts": {
+      "type": "object"
+    },
+    "llm_understanding": {
+      "type": "object"
+    },
+    "recommendation_readiness": {
+      "type": "object"
+    },
+    "roadmap": {
+      "type": "array"
+    }
+  }
+}

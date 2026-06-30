@@ -1,0 +1,13 @@
+.env
+.env.local
+.env.*.local
+node_modules/
+.next/
+dist/
+build/
+out/
+*.log
+.DS_Store
+prisma/dev.db
+prisma/dev.db-journal
+prisma/migrations/dev

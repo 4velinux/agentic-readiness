@@ -1,0 +1,56 @@
+{
+  "scan_id": "scan_123",
+  "url": "https://example.com",
+  "overall_score": 62,
+  "tier": "free",
+  "executive_summary": "The website is partially ready for LLM and agentic discovery but lacks structured proof and clear differentiation.",
+  "scores": [
+    {
+      "category": "Search Discoverability",
+      "score": 10,
+      "max_score": 15
+    },
+    {
+      "category": "Agent Access",
+      "score": 8,
+      "max_score": 10
+    },
+    {
+      "category": "Web Extract Readiness",
+      "score": 9,
+      "max_score": 15
+    },
+    {
+      "category": "Structured Fact Capture",
+      "score": 7,
+      "max_score": 15
+    },
+    {
+      "category": "LLM Understanding",
+      "score": 10,
+      "max_score": 15
+    },
+    {
+      "category": "Originality & Voice",
+      "score": 5,
+      "max_score": 10
+    },
+    {
+      "category": "Trust & Evidence",
+      "score": 6,
+      "max_score": 10
+    },
+    {
+      "category": "Recommendation Readiness",
+      "score": 7,
+      "max_score": 10
+    }
+  ],
+  "findings": [
+    {
+      "severity": "high",
+      "title": "Weak structured fact capture",
+      "recommendation": "Add Organization schema, Service schema, FAQ schema, and clearer service descriptions."
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PageExtraction",
+  "type": "object",
+  "required": [
+    "url",
+    "status_code",
+    "metadata",
+    "headings",
+    "clean_text"
+  ],
+  "properties": {
+    "url": {
+      "type": "string"
+    },
+    "status_code": {
+      "type": "integer"
+    },
+    "metadata": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "description": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "canonical": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "noindex": {
+          "type": "boolean"
+        }
+      }
+    },
+    "headings": {
+      "type": "object",
+      "properties": {
+        "h1": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "h2": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "h3": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "json_ld": {
+      "type": "array"
+    },
+    "links": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "clean_text": {
+      "type": "string"
+    },
+    "detected_facts": {
+      "type": "object"
+    }
+  }
+}
