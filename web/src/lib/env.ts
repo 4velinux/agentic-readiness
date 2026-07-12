@@ -17,7 +17,10 @@ const envSchema = z.object({
   STRIPE_PRICE_ID: z.string().optional(),
   STRIPE_PUBLISHABLE_KEY: z.string().optional(),
   REDIS_URL: z.string().optional(),
-  DEV_PAYWALL_BYPASS: z.enum(["true", "false"]).default("true"),
+  // Defaults to "false": the paywall bypass is a dev-only affordance and must
+  // never be the production default. A production boot with it enabled throws
+  // in getEnv() below.
+  DEV_PAYWALL_BYPASS: z.enum(["true", "false"]).default("false"),
 });
 
 export type Env = z.infer<typeof envSchema>;
@@ -32,6 +35,15 @@ export function getEnv(): Env {
       .map((i) => `${i.path.join(".")}: ${i.message}`)
       .join("\n  ");
     throw new Error(`Invalid environment variables:\n  ${issues}`);
+  }
+  // Hard production guard: the dev paywall bypass must never be live in prod.
+  if (
+    parsed.data.NODE_ENV === "production" &&
+    parsed.data.DEV_PAYWALL_BYPASS === "true"
+  ) {
+    throw new Error(
+      "Invalid environment: DEV_PAYWALL_BYPASS must be 'false' in production.",
+    );
   }
   cached = parsed.data;
   return cached;

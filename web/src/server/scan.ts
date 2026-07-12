@@ -93,10 +93,13 @@ export async function runScan(scanId: string): Promise<void> {
       data: { status: "report_ready", errorMsg: null },
     });
   } catch (err) {
+    // Keep only the first line, capped short: a hostile target's response body
+    // can surface in a fetch error, and errorMsg is echoed to the client.
     const msg = (err as Error)?.message ?? String(err);
+    const safeMsg = msg.split("\n")[0].slice(0, 200);
     await prisma.scan.update({
       where: { id: scanId },
-      data: { status: "failed", errorMsg: msg.slice(0, 2000) },
+      data: { status: "failed", errorMsg: safeMsg },
     });
     throw err;
   }

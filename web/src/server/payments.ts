@@ -67,7 +67,15 @@ export async function createCheckout(input: {
 
 export async function applyBypassUnlock(scanId: string): Promise<boolean> {
   const env = getEnv();
-  if (env.DEV_PAYWALL_BYPASS !== "true") return false;
+  // Never honor the bypass in production, and never when Stripe is configured
+  // (a real payment path exists — the bypass would be a free-unlock hole).
+  if (
+    env.DEV_PAYWALL_BYPASS !== "true" ||
+    env.NODE_ENV === "production" ||
+    isStripeConfigured()
+  ) {
+    return false;
+  }
   await prisma.payment.upsert({
     where: { scanId },
     create: {

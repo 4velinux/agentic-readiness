@@ -9,10 +9,6 @@ export async function GET() {
   } catch {
     dbOk = false;
   }
-  return NextResponse.json({
-    ok: true,
-    db: dbOk,
-    env: process.env.NODE_ENV ?? "development",
-    llm: process.env.LLM_PROVIDER ?? "mock",
-  });
+  // Keep the public health check fingerprint-free: no env name, no LLM provider.
+  return NextResponse.json({ ok: true, db: dbOk });
 }

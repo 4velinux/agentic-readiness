@@ -2,6 +2,8 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { prisma } from "@/lib/db";
 import { normalizeUrl } from "@/lib/normalize";
+import { assertPublicHost } from "@/lib/crawl/ssrf";
+import { rateLimit, clientIp } from "@/lib/ratelimit";
 import { runScan } from "@/server/scan";
 
 const Body = z.object({
@@ -10,7 +12,19 @@ const Body = z.object({
   tier: z.enum(["free", "paid"]).default("free"),
 });
 
+const SCAN_LIMIT = 10; // requests
+const SCAN_WINDOW_MS = 60_000; // per minute per IP
+
 export async function POST(req: Request) {
+  const ip = clientIp(req);
+  const rl = rateLimit(`scans:${ip}`, SCAN_LIMIT, SCAN_WINDOW_MS);
+  if (!rl.ok) {
+    return NextResponse.json(
+      { error: "rate_limited" },
+      { status: 429, headers: { "Retry-After": String(rl.retryAfterSec) } },
+    );
+  }
+
   let json: unknown;
   try {
     json = await req.json();
@@ -28,6 +42,24 @@ export async function POST(req: Request) {
   if (!norm.ok) {
     return NextResponse.json({ error: "invalid_url", reason: norm.reason }, { status: 400 });
   }
+
+  // SSRF guard: reject at submission time any host that resolves to a
+  // private/loopback/link-local/metadata address (blocks DNS-rebinding and
+  // decimal/hex/octal IP encodings). Redirect hops are re-checked in the crawler.
+  let hostname: string;
+  try {
+    hostname = new URL(norm.normalized).hostname;
+  } catch {
+    return NextResponse.json({ error: "invalid_url", reason: "parse_failed" }, { status: 400 });
+  }
+  const guard = await assertPublicHost(hostname);
+  if (!guard.ok) {
+    return NextResponse.json(
+      { error: "blocked_url", reason: guard.reason ?? "blocked_host" },
+      { status: 400 },
+    );
+  }
+
   const scan = await prisma.scan.create({
     data: {
       url: norm.normalized,
