@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { prisma } from "@/lib/db";
 import { CATEGORY_BY_ID } from "@/lib/scoring/categories";
+import { ScanPoller } from "./poller";
 
 interface PageProps {
   params: Promise<{ id: string }>;
@@ -47,6 +48,7 @@ export default async function ScanReportPage({ params, searchParams }: PageProps
 
   return (
     <div className="max-w-3xl mx-auto px-6 py-12">
+      <ScanPoller id={scan.id} initialStatus={scan.status} />
       {/* Status bar */}
       <div className="flex items-center justify-between">
         <Link href="/" className="muted text-sm hover:text-ink">
@@ -126,7 +128,7 @@ export default async function ScanReportPage({ params, searchParams }: PageProps
             </div>
             <p className="text-xs muted mt-4">
               Need audits for multiple sites?{" "}
-              <Link href="/checkout?scan_id=${scan.id}&bundle=1" className="text-accent">
+              <Link href={`/checkout?scan_id=${scan.id}&bundle=1`} className="text-accent">
                 $79 five-site bundle →
               </Link>
             </p>

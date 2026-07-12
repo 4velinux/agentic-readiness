@@ -40,7 +40,7 @@ export async function createCheckout(input: {
     });
     return {
       ok: true,
-      url: `/scans/${input.scanId}?bypass=1`,
+      url: `/api/checkout?scan_id=${input.scanId}&bypass=1`,
       sessionId: `dev_bypass_${input.scanId}`,
       bypass: true,
     };
