@@ -2,20 +2,26 @@
 
 Total score: 100
 
+Weights below reflect the INTERVIEW-SYNTHESIS.md A7 decision (Trust and
+Structured Fact Capture weighted highest as the strongest recommendation
+levers) and are the source of truth — they match
+`web/src/lib/scoring/categories.ts`, which enforces the sum-to-100 invariant
+at load time.
+
 ## Categories
 
 | Category | Weight |
 |---|---:|
-| Search Discoverability | 15 |
-| Agent Access | 10 |
-| Web Extract Readiness | 15 |
-| Structured Fact Capture | 15 |
+| Search Discoverability | 10 |
+| Agent Access | 7 |
+| Web Extract Readiness | 13 |
+| Structured Fact Capture | 18 |
 | LLM Understanding | 15 |
 | Originality & Voice | 10 |
-| Trust & Evidence | 10 |
+| Trust & Evidence | 17 |
 | Recommendation Readiness | 10 |
 
-## 1. Search Discoverability — 15
+## 1. Search Discoverability — 10
 
 Measures whether AI search tools are likely to discover the site for relevant queries.
 
@@ -28,7 +34,7 @@ Signals:
 - Important landing pages linked
 - Branded and non-branded clarity
 
-## 2. Agent Access — 10
+## 2. Agent Access — 7
 
 Measures whether bots, crawlers, and agentic tools can access the site.
 
@@ -40,7 +46,7 @@ Signals:
 - sitemap accessible
 - no obvious blocking
 
-## 3. Web Extract Readiness — 15
+## 3. Web Extract Readiness — 13
 
 Measures whether extraction tools can read useful content.
 
@@ -53,7 +59,7 @@ Signals:
 - Contact details extractable
 - Service/product descriptions extractable
 
-## 4. Structured Fact Capture — 15
+## 4. Structured Fact Capture — 18
 
 Measures whether the site can be converted into useful JSON facts.
 
@@ -92,7 +98,7 @@ Signals:
 - Avoids synthetic cliché patterns
 - Clear brand voice
 
-## 7. Trust & Evidence — 10
+## 7. Trust & Evidence — 17
 
 Measures whether the site provides evidence for recommendation.
 

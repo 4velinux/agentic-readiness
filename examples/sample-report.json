@@ -1,29 +1,29 @@
 {
   "scan_id": "scan_123",
   "url": "https://example.com",
-  "overall_score": 62,
+  "overall_score": 61,
   "tier": "free",
   "executive_summary": "The website is partially ready for LLM and agentic discovery but lacks structured proof and clear differentiation.",
   "scores": [
     {
       "category": "Search Discoverability",
-      "score": 10,
-      "max_score": 15
-    },
-    {
-      "category": "Agent Access",
-      "score": 8,
+      "score": 7,
       "max_score": 10
     },
     {
+      "category": "Agent Access",
+      "score": 6,
+      "max_score": 7
+    },
+    {
       "category": "Web Extract Readiness",
-      "score": 9,
-      "max_score": 15
+      "score": 8,
+      "max_score": 13
     },
     {
       "category": "Structured Fact Capture",
-      "score": 7,
-      "max_score": 15
+      "score": 8,
+      "max_score": 18
     },
     {
       "category": "LLM Understanding",
@@ -37,8 +37,8 @@
     },
     {
       "category": "Trust & Evidence",
-      "score": 6,
-      "max_score": 10
+      "score": 10,
+      "max_score": 17
     },
     {
       "category": "Recommendation Readiness",
