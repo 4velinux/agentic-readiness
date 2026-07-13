@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { prisma } from "@/lib/db";
 import { CATEGORY_BY_ID } from "@/lib/scoring/categories";
 import { ScanPoller } from "./poller";
+import { PrintButton } from "./print-button";
 
 interface PageProps {
   params: Promise<{ id: string }>;
@@ -173,8 +174,11 @@ function FullReport({
 
   return (
     <>
+      <div className="mt-8 flex justify-end">
+        <PrintButton />
+      </div>
       {/* All scores */}
-      <section className="mt-14">
+      <section className="mt-6">
         <h2 className="text-2xl font-semibold tracking-tight">Score breakdown</h2>
         <div className="space-y-3 mt-6">
           {scores

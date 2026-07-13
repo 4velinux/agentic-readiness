@@ -44,22 +44,21 @@ agentic-readiness/
 └── .env.example
 ```
 
-## Status
+## Status — MVP complete and shippable
 
-Phase 1 — **Orchestration & Discovery**
+The working product lives in [`web/`](web/) (see its README to run it).
 
-- [x] Repo created at github.com/4velinux/agentic-readiness
-- [x] Scaffold imported from local scaffold
-- [ ] Interviewed Antigravity, Claude Code, Codex (in progress)
-- [ ] Synthesized product/technical decisions
-- [ ] Next.js project skeleton
-- [ ] Workstream B (crawler/extractor)
-- [ ] Workstream F (DB & API)
-- [ ] Workstream C (scoring)
-- [ ] Workstream D (AI analysis, mock-first)
-- [ ] Workstream A (frontend)
-- [ ] Workstream E (payments + reports)
-- [ ] End-to-end smoke test on a public site
+- [x] Next.js 15 app skeleton
+- [x] Crawler + extractor (Cheerio; SSRF-guarded, 2 MB body cap)
+- [x] Database & API (Prisma/SQLite, scan → report REST endpoints)
+- [x] Deterministic 8-category scoring engine (decided A7 weights)
+- [x] AI analysis — mock by default, real OpenAI + Anthropic providers with fallback
+- [x] Frontend (landing, scan form, teaser + paid report, checkout)
+- [x] Payments — live Stripe Checkout + signature-verified webhook, dev-bypass for local demo
+- [x] Security criticals closed (SSRF, rate limiting, prod paywall guard, headers)
+- [x] End-to-end verified on public sites (example.com, stripe.com)
+
+Run it: `cd web && cp .env.example .env && npm install && npx prisma generate && npx prisma db push && npm run dev`
 
 ## Tech Stack (decided)
 

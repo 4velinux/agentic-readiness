@@ -126,3 +126,31 @@ a {
   color: #67e8f9;
   border-color: rgba(34, 211, 238, 0.25);
 }
+
+/* Print-to-PDF: paid users can Save-as-PDF from the browser. Hide chrome and
+   flatten the dark theme to ink-on-paper. Anything marked .no-print is dropped. */
+@media print {
+  :root {
+    --bg: #ffffff;
+    --ink: #111111;
+    --muted: #444444;
+  }
+  body {
+    background: #ffffff;
+    color: #111111;
+  }
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+  .card {
+    border: 1px solid #ddd !important;
+    background: #ffffff !important;
+    break-inside: avoid;
+  }
+  a {
+    color: #111111 !important;
+    text-decoration: none;
+  }
+}

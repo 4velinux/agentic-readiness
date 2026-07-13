@@ -25,11 +25,19 @@ npm test                 # unit tests (extractor, scoring, categories, normalize
 npm run smoke            # end-to-end against a real URL
 ```
 
+## Seed demo data
+
+```
+npm run db:seed          # inserts one unlocked demo report at demo.example.com
+```
+
 ## Production
 
-- Postgres: change `provider` in `prisma/schema.prisma` to `postgresql` and update `DATABASE_URL`.
-- Stripe: set `STRIPE_SECRET_KEY`, `STRIPE_PRICE_ID`, `STRIPE_WEBHOOK_SECRET`. Implementation lives in `src/server/payments.ts`.
-- AI: set `LLM_PROVIDER=openai` (or `anthropic`) plus the relevant API key. Real provider implementations live in `src/lib/ai/openai.ts` and `anthropic.ts`.
+- **Postgres:** change `provider` in `prisma/schema.prisma` to `postgresql` and update `DATABASE_URL`.
+- **Stripe (live):** set `STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET`. Checkout uses inline pricing ($29 single / $79 bundle) — no pre-made Price ID needed. Point the Stripe webhook at `POST /api/stripe/webhook`; the handler verifies the signature and unlocks the report on `checkout.session.completed`. See `src/server/payments.ts`.
+- **AI:** set `LLM_PROVIDER=openai` (or `anthropic`) plus the relevant API key and `OPENAI_MODEL` / `ANTHROPIC_MODEL`. Providers fall back to the deterministic mock on any error, so scans never break. See `src/lib/ai/`.
+- **Security (must-do before public exposure):** `DEV_PAYWALL_BYPASS` must be `false` in production — the app refuses to boot otherwise. The crawler blocks SSRF (private/loopback/metadata IPs, including on redirects) and caps response bodies at 2 MB; `/api/scans` is rate-limited per IP. Security headers (CSP/HSTS/etc.) are set in `next.config.ts`.
+- **PDF:** paid reports carry a print stylesheet — the "Print / Save as PDF" button opens the browser print dialog (no PDF binary needed).
 
 ## Project map
 
