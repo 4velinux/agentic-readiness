@@ -49,7 +49,9 @@ export function getEnv(): Env {
   return cached;
 }
 
+// Checkout uses inline price_data, so only the secret key is required to run
+// real Stripe. The webhook additionally needs STRIPE_WEBHOOK_SECRET.
 export function isStripeConfigured(): boolean {
   const env = getEnv();
-  return Boolean(env.STRIPE_SECRET_KEY && env.STRIPE_PRICE_ID);
+  return Boolean(env.STRIPE_SECRET_KEY);
 }
